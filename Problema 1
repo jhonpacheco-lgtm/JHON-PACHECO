@@ -1,0 +1,31 @@
+def calcular_compromiso(duracion, clics):
+    """Calcula la clasificación de compromiso de una sesión."""
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+# Matriz de datos: [ID Cliente, Duración (s), Clics]
+sesiones = [
+    ["CLI001", 200, 10],  # Alto (Duración > 180 y Clics > 8)
+    ["CLI002", 45, 5],    # Bajo (Duración < 60)
+    ["CLI003", 120, 2],   # Bajo (Clics < 3)
+    ["CLI004", 150, 6],   # Medio (Demás casos)
+    ["CLI005", 190, 4]    # Medio (Demás casos)
+]
+
+# Generación del informe de salida
+print(f"{'ID Cliente':<12} | {'Clasificación':<13}")
+print("-" * 30)
+
+for sesion in sesiones:
+    id_cliente = sesion[0]
+    duracion = sesion[1]
+    clics = sesion[2]
+    
+    # Llamada al módulo (función)
+    clasificacion = calcular_compromiso(duracion, clics)
+    
+    print(f"{id_cliente:<12} | {clasificacion:<13}")
